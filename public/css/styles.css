@@ -746,7 +746,7 @@ img {
   padding-top: 24px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 920px) {
   h1 {
     font-size: 40px;
   }
@@ -763,7 +763,7 @@ img {
     width: 100%;
   }
 
-  .site-header--home .nav-links {
+  .site-header--home .nav-links {    
     flex-wrap: wrap;
     gap: 4px 8px;
   }
