@@ -779,6 +779,7 @@ img {
   }
 
   .hero-media {
+    order: -1;
     width: 100%;
   }
 
