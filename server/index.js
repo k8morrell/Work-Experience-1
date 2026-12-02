@@ -15,9 +15,18 @@ app.post('/contact', (req, res) => {
   const honeypotFilled = typeof website === 'string'
     ? website.trim() !== ''
     : website != null;
-  const formLoadedAt = Number(body.formLoadedAt);
 
-  if (honeypotFilled || !Number.isFinite(formLoadedAt) || Date.now() - formLoadedAt < 3000) {
+  if (honeypotFilled) {
+    return res.json({ ok: true });
+  }
+
+  const formLoadedAtValue = body.formLoadedAt;
+  if (typeof formLoadedAtValue !== 'string' || formLoadedAtValue.trim() === '') {
+    return res.json({ ok: true });
+  }
+
+  const formLoadedAt = Number(formLoadedAtValue);
+  if (!Number.isFinite(formLoadedAt) || Date.now() - formLoadedAt < 3000) {
     return res.json({ ok: true });
   }
 
