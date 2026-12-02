@@ -28,6 +28,8 @@ data/              Local contact form submissions (git-ignored)
 
 The contact form posts to `POST /contact`. The server checks the fields and hands the submission to `sendToSupport()` in `server/support.js`.
 
+The form also uses a hidden honeypot field and a three-second minimum completion time. Suspected spam is discarded while the visitor still sees the normal success message.
+
 In production `sendToSupport()` emails support@calicomedia.co. Locally it appends one JSON line per submission to `data/submissions.jsonl` and logs it to the console instead, so you can see exactly what support would receive:
 
 ## Contributing
